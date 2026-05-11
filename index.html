@@ -478,16 +478,12 @@ function countCompleted(state) {
 
 async function sendNotification(user, habitName) {
   const u = USERS[user];
+  const title = encodeURIComponent(`${u.emoji} ${u.name} crushed a habit!`);
+  const msg = encodeURIComponent(`${u.name} just completed: ${habitName} 💪`);
   try {
-    await fetch(`https://ntfy.sh/${NTFY_TOPIC}`, {
+    await fetch(`https://ntfy.sh/${NTFY_TOPIC}?title=${title}&priority=default&tags=white_check_mark`, {
       method: 'POST',
       mode: 'no-cors',
-      headers: {
-        'Title': `${u.emoji} ${u.name} crushed a habit!`,
-        'Priority': 'default',
-        'Tags': 'white_check_mark',
-        'Content-Type': 'text/plain',
-      },
       body: `${u.name} just completed: ${habitName} 💪`,
     });
   } catch(e) { console.log('Notification failed:', e); }
