@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Habits — Srikar & Sahithi</title>
@@ -10,437 +10,148 @@
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
     :root {
-      --bg: #0a0a0f;
-      --surface: #13131a;
-      --surface2: #1c1c26;
-      --border: rgba(255,255,255,0.06);
-      --text: #f0ede8;
-      --muted: #6b6b7a;
-      --s-color: #ff6b6b;
-      --sa-color: #a78bfa;
-      --accent: #ffd93d;
-      --green: #6bffb8;
-      --radius: 16px;
+      --bg: #0a0a0f; --surface: #13131a; --surface2: #1c1c26;
+      --border: rgba(255,255,255,0.06); --text: #f0ede8; --muted: #6b6b7a;
+      --s-color: #ff6b6b; --sa-color: #a78bfa; --accent: #ffd93d; --green: #6bffb8; --radius: 16px;
     }
-
-    html, body {
-      height: 100%;
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'DM Sans', sans-serif;
-      font-size: 15px;
-      line-height: 1.5;
-      overflow-x: hidden;
-    }
-
-    /* Noise overlay */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.4;
-    }
-
+    html, body { height: 100%; background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 15px; line-height: 1.5; overflow-x: hidden; }
+    body::before { content: ''; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E"); pointer-events: none; z-index: 0; opacity: 0.4; }
     #app { position: relative; z-index: 1; min-height: 100vh; }
 
-    /* ── LOGIN ── */
-    .login-screen {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 2rem;
-      gap: 2rem;
-    }
-
-    .login-title {
-      font-family: 'Syne', sans-serif;
-      font-size: clamp(2rem, 8vw, 3.5rem);
-      font-weight: 800;
-      text-align: center;
-      line-height: 1.1;
-      letter-spacing: -0.02em;
-    }
-
+    /* LOGIN */
+    .login-screen { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem; gap: 2rem; }
+    .login-title { font-family: 'Syne', sans-serif; font-size: clamp(2rem, 8vw, 3.5rem); font-weight: 800; text-align: center; line-height: 1.1; letter-spacing: -0.02em; }
     .login-title span { display: block; }
     .login-title .amp { color: var(--muted); font-weight: 400; font-size: 0.6em; }
-
-    .login-subtitle {
-      color: var(--muted);
-      font-size: 14px;
-      text-align: center;
-    }
-
-    .login-cards {
-      display: flex;
-      gap: 1rem;
-      width: 100%;
-      max-width: 360px;
-    }
-
-    .login-card {
-      flex: 1;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 2rem 1rem;
-      cursor: pointer;
-      text-align: center;
-      transition: all 0.2s;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
+    .login-subtitle { color: var(--muted); font-size: 14px; text-align: center; }
+    .login-cards { display: flex; gap: 1rem; width: 100%; max-width: 360px; }
+    .login-card { flex: 1; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem 1rem; cursor: pointer; text-align: center; transition: all 0.2s; display: flex; flex-direction: column; align-items: center; gap: 0.75rem; }
     .login-card:hover { transform: translateY(-2px); }
     .login-card.srikar { border-color: rgba(255,107,107,0.3); }
     .login-card.srikar:hover { background: rgba(255,107,107,0.08); border-color: rgba(255,107,107,0.6); }
     .login-card.sahithi { border-color: rgba(167,139,250,0.3); }
     .login-card.sahithi:hover { background: rgba(167,139,250,0.08); border-color: rgba(167,139,250,0.6); }
-
-    .login-card .avatar {
-      width: 56px; height: 56px;
-      border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.5rem;
-    }
+    .login-card .avatar { width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
     .srikar .avatar { background: rgba(255,107,107,0.15); }
     .sahithi .avatar { background: rgba(167,139,250,0.15); }
-
-    .login-card .name {
-      font-family: 'Syne', sans-serif;
-      font-weight: 700;
-      font-size: 1rem;
-    }
+    .login-card .name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; }
     .srikar .name { color: var(--s-color); }
     .sahithi .name { color: var(--sa-color); }
 
-    /* ── MAIN APP ── */
-    .app-header {
-      padding: 1.25rem 1.25rem 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+    /* HEADER */
+    .app-header { padding: 1.25rem 1.25rem 0; display: flex; justify-content: space-between; align-items: center; }
+    .app-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem; letter-spacing: -0.02em; }
+    .user-badge { display: flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 100px; padding: 6px 12px 6px 8px; font-size: 13px; cursor: pointer; }
+    .user-dot { width: 8px; height: 8px; border-radius: 50%; }
+    .date-bar { padding: 1rem 1.25rem 0; }
+    .date-text { font-size: 12px; color: var(--muted); font-family: 'Syne', sans-serif; letter-spacing: 0.08em; text-transform: uppercase; }
 
-    .app-logo {
-      font-family: 'Syne', sans-serif;
-      font-weight: 800;
-      font-size: 1.1rem;
-      letter-spacing: -0.02em;
-    }
-
-    .user-badge {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 100px;
-      padding: 6px 12px 6px 8px;
-      font-size: 13px;
-      cursor: pointer;
-    }
-
-    .user-dot {
-      width: 8px; height: 8px;
-      border-radius: 50%;
-    }
-
-    /* ── DATE ── */
-    .date-bar {
-      padding: 1rem 1.25rem 0;
-    }
-
-    .date-text {
-      font-size: 12px;
-      color: var(--muted);
-      font-family: 'Syne', sans-serif;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    /* ── PROGRESS RING ── */
-    .progress-section {
-      padding: 1.25rem;
-      display: flex;
-      align-items: center;
-      gap: 1.25rem;
-    }
-
-    .ring-wrap {
-      position: relative;
-      width: 80px;
-      height: 80px;
-      flex-shrink: 0;
-    }
-
+    /* PROGRESS RING */
+    .progress-section { padding: 1.25rem; display: flex; align-items: center; gap: 1.25rem; }
+    .ring-wrap { position: relative; width: 80px; height: 80px; flex-shrink: 0; }
     .ring-wrap svg { transform: rotate(-90deg); }
-
     .ring-bg { fill: none; stroke: var(--surface2); stroke-width: 6; }
     .ring-fill { fill: none; stroke-width: 6; stroke-linecap: round; transition: stroke-dashoffset 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
-
-    .ring-pct {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Syne', sans-serif;
-      font-weight: 800;
-      font-size: 1rem;
-    }
-
-    .progress-text {}
-    .progress-label {
-      font-family: 'Syne', sans-serif;
-      font-weight: 700;
-      font-size: 1.1rem;
-      margin-bottom: 2px;
-    }
+    .ring-pct { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1rem; }
+    .progress-label { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.1rem; margin-bottom: 2px; }
     .progress-sub { font-size: 13px; color: var(--muted); }
 
-    /* ── PARTNER STRIP ── */
-    .partner-strip {
-      margin: 0 1.25rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 0.875rem 1rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
+    /* PARTNER */
+    .partner-strip { margin: 0 1.25rem; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 0.875rem 1rem; display: flex; align-items: center; justify-content: space-between; }
     .partner-info { display: flex; align-items: center; gap: 10px; }
     .partner-dot { width: 8px; height: 8px; border-radius: 50%; }
     .partner-name { font-size: 13px; font-weight: 500; }
     .partner-sub { font-size: 11px; color: var(--muted); }
-
     .partner-mini-ring { position: relative; width: 40px; height: 40px; }
     .partner-mini-ring svg { transform: rotate(-90deg); }
-    .partner-pct {
-      position: absolute; inset: 0;
-      display: flex; align-items: center; justify-content: center;
-      font-family: 'Syne', sans-serif;
-      font-size: 11px;
-      font-weight: 700;
-    }
+    .partner-pct { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700; }
 
-    /* ── HABITS ── */
+    /* HABITS */
     .habits-section { padding: 1.25rem; }
-
-    .section-label {
-      font-size: 11px;
-      color: var(--muted);
-      font-family: 'Syne', sans-serif;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin-bottom: 0.875rem;
-    }
-
-    .habit-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      margin-bottom: 8px;
-      overflow: hidden;
-      transition: border-color 0.2s;
-    }
-
+    .section-label { font-size: 11px; color: var(--muted); font-family: 'Syne', sans-serif; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.875rem; display: flex; justify-content: space-between; align-items: center; }
+    .add-btn { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 4px 10px; font-size: 11px; color: var(--muted); cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.2s; }
+    .add-btn:hover { color: var(--text); border-color: rgba(255,255,255,0.15); }
+    .habit-item { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 8px; overflow: hidden; transition: border-color 0.2s; }
     .habit-item.completed { border-color: rgba(107,255,184,0.25); }
     .habit-item.completed .habit-main { opacity: 0.7; }
-
-    .habit-main {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 0.875rem 1rem;
-      cursor: pointer;
-      transition: opacity 0.2s;
-    }
-
-    .habit-check {
-      width: 24px; height: 24px;
-      border-radius: 50%;
-      border: 2px solid var(--border);
-      display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0;
-      transition: all 0.2s;
-      font-size: 12px;
-    }
-
-    .habit-item.completed .habit-check {
-      background: var(--green);
-      border-color: var(--green);
-      color: #0a0a0f;
-    }
-
+    .habit-main { display: flex; align-items: center; gap: 12px; padding: 0.875rem 1rem; cursor: pointer; transition: opacity 0.2s; }
+    .habit-check { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.2s; font-size: 12px; }
+    .habit-item.completed .habit-check { background: var(--green); border-color: var(--green); color: #0a0a0f; }
     .habit-info { flex: 1; }
     .habit-name { font-weight: 500; font-size: 14px; }
     .habit-meta { font-size: 12px; color: var(--muted); margin-top: 1px; }
-
     .habit-icon { font-size: 1.1rem; flex-shrink: 0; }
+    .habit-actions { display: flex; gap: 6px; }
+    .delete-btn { background: none; border: none; color: var(--muted); font-size: 14px; cursor: pointer; padding: 4px; opacity: 0.5; transition: opacity 0.2s; }
+    .delete-btn:hover { opacity: 1; color: #f87171; }
 
-    /* Sub-habits */
-    .sub-habits {
-      border-top: 1px solid var(--border);
-      padding: 0.5rem 1rem 0.75rem;
-    }
-
-    .sub-habit {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 0.5rem 0;
-      cursor: pointer;
-    }
-
-    .sub-check {
-      width: 18px; height: 18px;
-      border-radius: 4px;
-      border: 1.5px solid var(--border);
-      display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0;
-      transition: all 0.2s;
-      font-size: 10px;
-    }
-
-    .sub-habit.completed .sub-check {
-      background: var(--green);
-      border-color: var(--green);
-      color: #0a0a0f;
-    }
-
-    .sub-label { font-size: 13px; color: var(--muted); }
-    .sub-habit.completed .sub-label { color: var(--text); }
-
-    /* Input for logging */
-    .sub-input-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 0.4rem 0;
-    }
-
-    .sub-input {
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 10px;
-      color: var(--text);
-      font-family: 'DM Sans', sans-serif;
-      font-size: 13px;
-      width: 80px;
-      outline: none;
-    }
-
+    /* SUB HABITS */
+    .sub-habits { border-top: 1px solid var(--border); padding: 0.5rem 1rem 0.75rem; }
+    .sub-input-row { display: flex; align-items: center; gap: 8px; padding: 0.4rem 0; }
+    .sub-check { width: 18px; height: 18px; border-radius: 4px; border: 1.5px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.2s; font-size: 10px; }
+    .sub-input { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 13px; width: 80px; outline: none; }
     .sub-input:focus { border-color: rgba(255,255,255,0.2); }
 
-    .sub-log-btn {
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 12px;
-      color: var(--text);
-      font-size: 12px;
-      cursor: pointer;
-      font-family: 'DM Sans', sans-serif;
-      transition: all 0.2s;
-    }
+    /* ADD HABIT FORM */
+    .add-habit-form { background: var(--surface); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 1rem; margin-bottom: 8px; }
+    .form-row { display: flex; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+    .form-input { flex: 1; min-width: 120px; background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 13px; outline: none; }
+    .form-input:focus { border-color: rgba(255,255,255,0.2); }
+    .form-select { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 13px; outline: none; }
+    .form-btn { background: var(--accent); color: #0a0a0f; border: none; border-radius: 8px; padding: 8px 16px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.2s; }
+    .form-btn:hover { background: #ffe066; }
+    .form-cancel { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 8px 16px; font-size: 13px; color: var(--muted); cursor: pointer; font-family: 'DM Sans', sans-serif; }
 
-    .sub-log-btn:hover { border-color: rgba(255,255,255,0.2); }
-    .sub-log-btn.logged { background: rgba(107,255,184,0.1); border-color: rgba(107,255,184,0.3); color: var(--green); }
+    /* HISTORY TAB */
+    .history-section { padding: 1.25rem; }
+    .history-day { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 10px; overflow: hidden; }
+    .history-day-header { padding: 0.875rem 1rem; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+    .history-day-date { font-family: 'Syne', sans-serif; font-weight: 600; font-size: 14px; }
+    .history-day-pct { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 14px; }
+    .history-day-bar { height: 4px; background: var(--surface2); }
+    .history-day-fill { height: 100%; border-radius: 2px; transition: width 0.6s; }
+    .history-habits { padding: 0.5rem 1rem 0.75rem; border-top: 1px solid var(--border); }
+    .history-habit-row { display: flex; align-items: center; gap: 8px; padding: 4px 0; font-size: 13px; }
+    .history-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
 
-    /* ── TOAST ── */
-    .toast {
-      position: fixed;
-      bottom: 2rem;
-      left: 50%;
-      transform: translateX(-50%) translateY(100px);
-      background: var(--surface2);
-      border: 1px solid rgba(107,255,184,0.3);
-      border-radius: 100px;
-      padding: 10px 20px;
-      font-size: 13px;
-      color: var(--green);
-      z-index: 100;
-      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-      white-space: nowrap;
-    }
+    /* HEATMAP */
+    .heatmap-section { padding: 0 1.25rem 1rem; }
+    .heatmap-label { font-size: 11px; color: var(--muted); font-family: 'Syne', sans-serif; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.75rem; }
+    .heatmap-grid { display: flex; gap: 4px; flex-wrap: wrap; }
+    .heatmap-cell { width: 36px; height: 36px; border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 9px; color: var(--muted); gap: 2px; cursor: pointer; transition: transform 0.1s; }
+    .heatmap-cell:hover { transform: scale(1.05); }
+    .heatmap-day { font-weight: 700; font-size: 10px; }
 
+    /* TOAST */
+    .toast { position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(100px); background: var(--surface2); border: 1px solid rgba(107,255,184,0.3); border-radius: 100px; padding: 10px 20px; font-size: 13px; color: var(--green); z-index: 100; transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); white-space: nowrap; }
     .toast.show { transform: translateX(-50%) translateY(0); }
 
-    /* ── BOTTOM NAV ── */
-    .bottom-nav {
-      position: fixed;
-      bottom: 0; left: 0; right: 0;
-      background: rgba(10,10,15,0.9);
-      backdrop-filter: blur(20px);
-      border-top: 1px solid var(--border);
-      padding: 0.75rem 2rem calc(0.75rem + env(safe-area-inset-bottom));
-      display: flex;
-      justify-content: space-around;
-    }
-
-    .nav-btn {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      cursor: pointer;
-      opacity: 0.4;
-      transition: opacity 0.2s;
-      border: none;
-      background: none;
-      color: var(--text);
-      font-family: 'DM Sans', sans-serif;
-    }
-
+    /* NAV */
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(10,10,15,0.9); backdrop-filter: blur(20px); border-top: 1px solid var(--border); padding: 0.75rem 2rem calc(0.75rem + env(safe-area-inset-bottom)); display: flex; justify-content: space-around; }
+    .nav-btn { display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; opacity: 0.4; transition: opacity 0.2s; border: none; background: none; color: var(--text); font-family: 'DM Sans', sans-serif; }
     .nav-btn.active { opacity: 1; }
     .nav-icon { font-size: 1.25rem; }
     .nav-label { font-size: 10px; letter-spacing: 0.05em; }
-
     .main-content { padding-bottom: 90px; }
-
-    /* Reset banner */
-    .reset-banner {
-      margin: 0 1.25rem 1rem;
-      background: rgba(255,217,61,0.08);
-      border: 1px solid rgba(255,217,61,0.2);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 12px;
-      color: var(--accent);
-      text-align: center;
-    }
   </style>
 </head>
 <body>
 <div id="app"></div>
-
 <script>
-// ── STATE ──────────────────────────────────────────────────────────────────────
 const NTFY_TOPIC = 'srikar-sahithi-habits';
 
-const HABITS_DEF = [
-  { id: 'steps',    name: '10K Steps',         icon: '👟', meta: 'Daily goal', hasSubs: false },
-  { id: 'strength', name: 'Strength Training',  icon: '🏋️', meta: '4x per week', hasSubs: false },
-  { id: 'water',    name: 'Water Goal',          icon: '💧', meta: '3L daily', hasSubs: false },
-  { id: 'deficit',  name: 'Caloric Deficit',     icon: '🥗', meta: 'Log macros below', hasSubs: true,
+const DEFAULT_HABITS = [
+  { id: 'steps',    name: '10K Steps',        icon: '👟', meta: 'Daily goal',    hasSubs: false, for: 'both' },
+  { id: 'strength', name: 'Strength Training', icon: '🏋️', meta: '4x per week',  hasSubs: false, for: 'both' },
+  { id: 'water',    name: 'Water Goal',         icon: '💧', meta: '3L daily',     hasSubs: false, for: 'both' },
+  { id: 'deficit',  name: 'Caloric Deficit',    icon: '🥗', meta: 'Log macros',  hasSubs: true,  for: 'both',
     subs: [
       { id: 'protein', label: 'Protein', unit: 'g', target: 160 },
       { id: 'fibre',   label: 'Fibre',   unit: 'g', target: 30 },
     ]
   },
-  { id: 'reading',  name: '20 Min Reading',     icon: '📖', meta: 'Daily', hasSubs: false },
+  { id: 'reading',  name: '20 Min Reading',    icon: '📖', meta: 'Daily',        hasSubs: false, for: 'both' },
 ];
 
 const USERS = {
@@ -448,42 +159,89 @@ const USERS = {
   sahithi: { name: 'Sahithi', emoji: '🌸', color: '#a78bfa', partner: 'srikar' },
 };
 
-function getTodayKey() {
-  return new Date().toISOString().split('T')[0];
+const ICONS = ['💪','🧘','🏃','🚴','🥤','😴','📚','🎯','🌿','⭐','🔥','✨'];
+
+function getTodayKey() { return new Date().toISOString().split('T')[0]; }
+
+function getPastDays(n) {
+  return Array.from({length: n}, (_, i) => {
+    const d = new Date();
+    d.setDate(d.getDate() - i);
+    return d.toISOString().split('T')[0];
+  });
 }
 
-function getState(user) {
-  const key = `habits_${user}_${getTodayKey()}`;
+function formatDate(dateStr) {
+  const d = new Date(dateStr + 'T12:00:00');
+  const today = getTodayKey();
+  const yesterday = new Date(); yesterday.setDate(yesterday.getDate() - 1);
+  const yStr = yesterday.toISOString().split('T')[0];
+  if (dateStr === today) return 'Today';
+  if (dateStr === yStr) return 'Yesterday';
+  return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+}
+
+function getHabits(user) {
+  const key = `custom_habits_${user}`;
+  try {
+    const custom = JSON.parse(localStorage.getItem(key)) || [];
+    return [...DEFAULT_HABITS.filter(h => h.for === 'both' || h.for === user), ...custom];
+  } catch { return DEFAULT_HABITS; }
+}
+
+function saveCustomHabit(user, habit) {
+  const key = `custom_habits_${user}`;
+  try {
+    const custom = JSON.parse(localStorage.getItem(key)) || [];
+    custom.push(habit);
+    localStorage.setItem(key, JSON.stringify(custom));
+  } catch {}
+}
+
+function deleteCustomHabit(user, habitId) {
+  const key = `custom_habits_${user}`;
+  try {
+    const custom = JSON.parse(localStorage.getItem(key)) || [];
+    localStorage.setItem(key, JSON.stringify(custom.filter(h => h.id !== habitId)));
+  } catch {}
+}
+
+function getState(user, date) {
+  const d = date || getTodayKey();
+  const key = `habits_${user}_${d}`;
   try { return JSON.parse(localStorage.getItem(key)) || {}; } catch { return {}; }
 }
 
-function saveState(user, state) {
-  const key = `habits_${user}_${getTodayKey()}`;
+function saveState(user, state, date) {
+  const d = date || getTodayKey();
+  const key = `habits_${user}_${d}`;
   localStorage.setItem(key, JSON.stringify(state));
 }
 
-function getSubState(user) {
-  const key = `habits_sub_${user}_${getTodayKey()}`;
+function getSubState(user, date) {
+  const d = date || getTodayKey();
+  const key = `habits_sub_${user}_${d}`;
   try { return JSON.parse(localStorage.getItem(key)) || {}; } catch { return {}; }
 }
 
-function saveSubState(user, state) {
-  const key = `habits_sub_${user}_${getTodayKey()}`;
+function saveSubState(user, state, date) {
+  const d = date || getTodayKey();
+  const key = `habits_sub_${user}_${d}`;
   localStorage.setItem(key, JSON.stringify(state));
 }
 
-function countCompleted(state) {
-  return HABITS_DEF.filter(h => state[h.id]).length;
+function countCompleted(user, date) {
+  const state = getState(user, date);
+  const habits = getHabits(user);
+  return habits.filter(h => state[h.id]).length;
 }
 
 async function sendNotification(user, habitName) {
   const u = USERS[user];
   const title = encodeURIComponent(`${u.emoji} ${u.name} crushed a habit!`);
-  const msg = encodeURIComponent(`${u.name} just completed: ${habitName} 💪`);
   try {
     await fetch(`https://ntfy.sh/${NTFY_TOPIC}?title=${title}&priority=default&tags=white_check_mark`, {
-      method: 'POST',
-      mode: 'no-cors',
+      method: 'POST', mode: 'no-cors',
       body: `${u.name} just completed: ${habitName} 💪`,
     });
   } catch(e) { console.log('Notification failed:', e); }
@@ -491,59 +249,41 @@ async function sendNotification(user, habitName) {
 
 function showToast(msg) {
   const t = document.getElementById('toast');
+  if (!t) return;
   t.textContent = msg;
   t.classList.add('show');
   setTimeout(() => t.classList.remove('show'), 2500);
 }
 
-// ── RENDER ─────────────────────────────────────────────────────────────────────
+// ── STATE ──
 let currentUser = null;
 let currentTab = 'today';
+let showAddForm = false;
+let expandedDays = {};
 
 function getDateLabel() {
   return new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
-}
-
-function renderLogin() {
-  return `
-    <div class="login-screen">
-      <div>
-        <div class="login-title">
-          <span>Daily</span>
-          <span>Habits</span>
-          <span class="amp">&amp;</span>
-          <span style="color:var(--accent)">Goals</span>
-        </div>
-      </div>
-      <p class="login-subtitle">Who's checking in today?</p>
-      <div class="login-cards">
-        <div class="login-card srikar" onclick="login('srikar')">
-          <div class="avatar">⚡</div>
-          <div class="name">Srikar</div>
-          <div style="font-size:12px; color:var(--muted)">Tap to login</div>
-        </div>
-        <div class="login-card sahithi" onclick="login('sahithi')">
-          <div class="avatar">🌸</div>
-          <div class="name">Sahithi</div>
-          <div style="font-size:12px; color:var(--muted)">Tap to login</div>
-        </div>
-      </div>
-    </div>
-  `;
 }
 
 function renderRing(pct, color, size=80, stroke=6) {
   const r = (size - stroke) / 2;
   const circ = 2 * Math.PI * r;
   const offset = circ - (pct / 100) * circ;
-  return `
-    <svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
-      <circle class="ring-bg" cx="${size/2}" cy="${size/2}" r="${r}" stroke-width="${stroke}" />
-      <circle class="ring-fill" cx="${size/2}" cy="${size/2}" r="${r}"
-        stroke="${color}" stroke-width="${stroke}" stroke-linecap="round"
-        stroke-dasharray="${circ}" stroke-dashoffset="${offset}" />
-    </svg>
-  `;
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
+    <circle class="ring-bg" cx="${size/2}" cy="${size/2}" r="${r}" stroke-width="${stroke}" />
+    <circle class="ring-fill" cx="${size/2}" cy="${size/2}" r="${r}" stroke="${color}" stroke-width="${stroke}" stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${offset}" />
+  </svg>`;
+}
+
+function renderLogin() {
+  return `<div class="login-screen">
+    <div><div class="login-title"><span>Daily</span><span>Habits</span><span class="amp">&amp;</span><span style="color:var(--accent)">Goals</span></div></div>
+    <p class="login-subtitle">Who's checking in today?</p>
+    <div class="login-cards">
+      <div class="login-card srikar" onclick="login('srikar')"><div class="avatar">⚡</div><div class="name">Srikar</div><div style="font-size:12px;color:var(--muted)">Tap to login</div></div>
+      <div class="login-card sahithi" onclick="login('sahithi')"><div class="avatar">🌸</div><div class="name">Sahithi</div><div style="font-size:12px;color:var(--muted)">Tap to login</div></div>
+    </div>
+  </div>`;
 }
 
 function renderTodayTab() {
@@ -552,123 +292,87 @@ function renderTodayTab() {
   const state = getState(currentUser);
   const partnerState = getState(u.partner);
   const subState = getSubState(currentUser);
+  const habits = getHabits(currentUser);
+  const partnerHabits = getHabits(u.partner);
 
-  const completed = countCompleted(state);
-  const total = HABITS_DEF.length;
-  const pct = Math.round((completed / total) * 100);
+  const completed = habits.filter(h => state[h.id]).length;
+  const total = habits.length;
+  const pct = total ? Math.round((completed / total) * 100) : 0;
+  const partnerCompleted = partnerHabits.filter(h => partnerState[h.id]).length;
+  const partnerTotal = partnerHabits.length;
+  const partnerPct = partnerTotal ? Math.round((partnerCompleted / partnerTotal) * 100) : 0;
 
-  const partnerCompleted = countCompleted(partnerState);
-  const partnerPct = Math.round((partnerCompleted / total) * 100);
+  const addFormHTML = showAddForm ? `
+    <div class="add-habit-form">
+      <div class="form-row">
+        <input class="form-input" id="newHabitName" placeholder="Habit name..." />
+        <select class="form-select" id="newHabitIcon">${ICONS.map(i => `<option value="${i}">${i}</option>`).join('')}</select>
+      </div>
+      <div class="form-row">
+        <input class="form-input" id="newHabitMeta" placeholder="e.g. Daily goal" />
+        <select class="form-select" id="newHabitFor">
+          <option value="both">Both of us</option>
+          <option value="${currentUser}">Only ${u.name}</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <button class="form-btn" onclick="addHabit()">Add Habit</button>
+        <button class="form-cancel" onclick="toggleAddForm()">Cancel</button>
+      </div>
+    </div>
+  ` : '';
 
-  const habitsHTML = HABITS_DEF.map(h => {
+  const habitsHTML = habits.map(h => {
     const done = !!state[h.id];
+    const isCustom = !DEFAULT_HABITS.find(d => d.id === h.id);
     let subsHTML = '';
-
     if (h.hasSubs && h.subs) {
       const subItems = h.subs.map(s => {
         const val = subState[s.id] || '';
         const logged = !!val;
-        return `
-          <div class="sub-input-row">
-            <div class="sub-check ${logged ? 'completed' : ''}" style="width:18px;height:18px;border-radius:4px;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:10px;${logged ? 'background:var(--green);border-color:var(--green);color:#0a0a0f;' : ''}">
-              ${logged ? '✓' : ''}
-            </div>
-            <span class="sub-label" style="min-width:50px;">${s.label}</span>
-            <input class="sub-input" id="input_${s.id}" type="number" placeholder="0${s.unit}"
-              value="${val}" min="0" max="500"
-              onchange="logSub('${s.id}', this.value, '${h.name} — ${s.label}')" />
-            <span style="font-size:12px;color:var(--muted);">${s.unit} / ${s.target}${s.unit} goal</span>
-          </div>
-        `;
+        return `<div class="sub-input-row">
+          <div class="sub-check" style="width:18px;height:18px;border-radius:4px;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:10px;${logged ? 'background:var(--green);border-color:var(--green);color:#0a0a0f;' : ''}">${logged ? '✓' : ''}</div>
+          <span style="min-width:50px;font-size:13px;color:var(--muted);">${s.label}</span>
+          <input class="sub-input" type="number" placeholder="0" value="${val}" min="0" max="999" onchange="logSub('${s.id}', this.value, '${h.name} — ${s.label}')" />
+          <span style="font-size:12px;color:var(--muted);">${s.unit} / ${s.target}${s.unit}</span>
+        </div>`;
       }).join('');
       subsHTML = `<div class="sub-habits">${subItems}</div>`;
     }
-
-    return `
-      <div class="habit-item ${done ? 'completed' : ''}" id="habit_${h.id}">
-        <div class="habit-main" onclick="toggleHabit('${h.id}', '${h.name}')">
-          <div class="habit-check">${done ? '✓' : ''}</div>
-          <div class="habit-info">
-            <div class="habit-name">${h.name}</div>
-            <div class="habit-meta">${h.meta}</div>
-          </div>
+    return `<div class="habit-item ${done ? 'completed' : ''}">
+      <div class="habit-main" onclick="toggleHabit('${h.id}', '${h.name}')">
+        <div class="habit-check">${done ? '✓' : ''}</div>
+        <div class="habit-info"><div class="habit-name">${h.name}</div><div class="habit-meta">${h.meta}</div></div>
+        <div class="habit-actions">
+          ${isCustom ? `<button class="delete-btn" onclick="event.stopPropagation();removeHabit('${h.id}')">✕</button>` : ''}
           <div class="habit-icon">${h.icon}</div>
         </div>
-        ${subsHTML}
-      </div>
-    `;
+      </div>${subsHTML}
+    </div>`;
   }).join('');
 
-  return `
-    <div class="main-content">
-      <div class="app-header">
-        <div class="app-logo" style="color:${u.color};">${u.emoji} ${u.name}</div>
-        <div class="user-badge" onclick="logout()">
-          <div class="user-dot" style="background:${u.color};"></div>
-          <span style="font-size:13px;">Switch</span>
-        </div>
-      </div>
-
-      <div class="date-bar">
-        <div class="date-text">${getDateLabel()}</div>
-      </div>
-
-      <div class="progress-section">
-        <div class="ring-wrap">
-          ${renderRing(pct, u.color)}
-          <div class="ring-pct" style="color:${u.color};">${pct}%</div>
-        </div>
-        <div class="progress-text">
-          <div class="progress-label">${completed} of ${total} done</div>
-          <div class="progress-sub">${pct === 100 ? '🎉 All habits complete!' : pct >= 60 ? 'Great progress today!' : 'Keep going, you got this!'}</div>
-        </div>
-      </div>
-
-      <div class="partner-strip">
-        <div class="partner-info">
-          <div class="partner-dot" style="background:${partner.color};"></div>
-          <div>
-            <div class="partner-name">${partner.emoji} ${partner.name}</div>
-            <div class="partner-sub">${partnerCompleted}/${total} habits today</div>
-          </div>
-        </div>
-        <div class="partner-mini-ring">
-          ${renderRing(partnerPct, partner.color, 40, 4)}
-          <div class="partner-pct" style="color:${partner.color};">${partnerPct}%</div>
-        </div>
-      </div>
-
-      ${pct === 100 ? `<div class="reset-banner">🔥 Perfect day! All habits completed!</div>` : ''}
-
-      <div class="habits-section">
-        <div class="section-label">Today's Habits</div>
-        ${habitsHTML}
-      </div>
+  return `<div class="main-content">
+    <div class="app-header">
+      <div class="app-logo" style="color:${u.color};">${u.emoji} ${u.name}</div>
+      <div class="user-badge" onclick="logout()"><div class="user-dot" style="background:${u.color};"></div><span style="font-size:13px;">Switch</span></div>
     </div>
-  `;
-}
-
-function renderApp() {
-  const u = USERS[currentUser];
-  const tabs = [
-    { id: 'today', icon: '✅', label: 'Today' },
-    { id: 'partner', icon: '👥', label: 'Partner' },
-  ];
-
-  const tabContent = currentTab === 'today' ? renderTodayTab() : renderPartnerTab();
-
-  return `
-    ${tabContent}
-    <nav class="bottom-nav">
-      ${tabs.map(t => `
-        <button class="nav-btn ${currentTab === t.id ? 'active' : ''}" onclick="switchTab('${t.id}')">
-          <span class="nav-icon">${t.icon}</span>
-          <span class="nav-label">${t.label}</span>
-        </button>
-      `).join('')}
-    </nav>
-    <div class="toast" id="toast"></div>
-  `;
+    <div class="date-bar"><div class="date-text">${getDateLabel()}</div></div>
+    <div class="progress-section">
+      <div class="ring-wrap">${renderRing(pct, u.color)}<div class="ring-pct" style="color:${u.color};">${pct}%</div></div>
+      <div><div class="progress-label">${completed} of ${total} done</div><div class="progress-sub">${pct === 100 ? '🎉 Perfect day!' : pct >= 60 ? 'Great progress!' : 'Keep going!'}</div></div>
+    </div>
+    <div class="partner-strip">
+      <div class="partner-info">
+        <div class="partner-dot" style="background:${partner.color};"></div>
+        <div><div class="partner-name">${partner.emoji} ${partner.name}</div><div class="partner-sub">${partnerCompleted}/${partnerTotal} habits today</div></div>
+      </div>
+      <div class="partner-mini-ring">${renderRing(partnerPct, partner.color, 40, 4)}<div class="partner-pct" style="color:${partner.color};">${partnerPct}%</div></div>
+    </div>
+    <div class="habits-section">
+      <div class="section-label">Today's Habits <button class="add-btn" onclick="toggleAddForm()">+ Add habit</button></div>
+      ${addFormHTML}${habitsHTML}
+    </div>
+  </div>`;
 }
 
 function renderPartnerTab() {
@@ -676,99 +380,155 @@ function renderPartnerTab() {
   const partner = USERS[u.partner];
   const partnerState = getState(u.partner);
   const partnerSubState = getSubState(u.partner);
-  const completed = countCompleted(partnerState);
-  const total = HABITS_DEF.length;
-  const pct = Math.round((completed / total) * 100);
+  const partnerHabits = getHabits(u.partner);
+  const completed = partnerHabits.filter(h => partnerState[h.id]).length;
+  const total = partnerHabits.length;
+  const pct = total ? Math.round((completed / total) * 100) : 0;
 
-  const habitsHTML = HABITS_DEF.map(h => {
+  const habitsHTML = partnerHabits.map(h => {
     const done = !!partnerState[h.id];
     let subsHTML = '';
     if (h.hasSubs && h.subs) {
       const subItems = h.subs.map(s => {
         const val = partnerSubState[s.id] || '';
-        return `
-          <div style="display:flex;align-items:center;gap:8px;padding:6px 0;">
-            <span style="font-size:12px;color:var(--muted);min-width:50px;">${s.label}</span>
-            <span style="font-size:13px;color:${val ? 'var(--text)' : 'var(--muted)'};">${val ? val + s.unit : 'Not logged'}</span>
-            ${val ? `<span style="font-size:11px;color:var(--muted);">/ ${s.target}${s.unit}</span>` : ''}
-          </div>
-        `;
+        return `<div style="display:flex;align-items:center;gap:8px;padding:6px 0;">
+          <span style="font-size:12px;color:var(--muted);min-width:50px;">${s.label}</span>
+          <span style="font-size:13px;color:${val ? 'var(--text)' : 'var(--muted)'};">${val ? val + s.unit : 'Not logged'}</span>
+          ${val ? `<span style="font-size:11px;color:var(--muted);">/ ${s.target}${s.unit}</span>` : ''}
+        </div>`;
       }).join('');
       subsHTML = `<div class="sub-habits">${subItems}</div>`;
     }
-    return `
-      <div class="habit-item ${done ? 'completed' : ''}">
-        <div class="habit-main" style="cursor:default;">
-          <div class="habit-check">${done ? '✓' : ''}</div>
-          <div class="habit-info">
-            <div class="habit-name">${h.name}</div>
-            <div class="habit-meta">${done ? '✅ Completed' : '⏳ Pending'}</div>
-          </div>
-          <div class="habit-icon">${h.icon}</div>
-        </div>
-        ${subsHTML}
-      </div>
-    `;
+    return `<div class="habit-item ${done ? 'completed' : ''}">
+      <div class="habit-main" style="cursor:default;">
+        <div class="habit-check">${done ? '✓' : ''}</div>
+        <div class="habit-info"><div class="habit-name">${h.name}</div><div class="habit-meta">${done ? '✅ Completed' : '⏳ Pending'}</div></div>
+        <div class="habit-icon">${h.icon}</div>
+      </div>${subsHTML}
+    </div>`;
   }).join('');
 
-  return `
-    <div class="main-content">
-      <div class="app-header">
-        <div class="app-logo" style="color:${u.color};">${u.emoji} ${u.name}</div>
-        <div class="user-badge" onclick="logout()">
-          <div class="user-dot" style="background:${u.color};"></div>
-          <span style="font-size:13px;">Switch</span>
-        </div>
-      </div>
-      <div class="date-bar">
-        <div class="date-text">${getDateLabel()}</div>
-      </div>
-      <div class="progress-section">
-        <div class="ring-wrap">
-          ${renderRing(pct, partner.color)}
-          <div class="ring-pct" style="color:${partner.color};">${pct}%</div>
-        </div>
-        <div class="progress-text">
-          <div class="progress-label" style="color:${partner.color};">${partner.emoji} ${partner.name}</div>
-          <div class="progress-sub">${completed} of ${total} habits today</div>
-        </div>
-      </div>
-      <div class="habits-section">
-        <div class="section-label">${partner.name}'s Habits</div>
-        ${habitsHTML}
-      </div>
+  return `<div class="main-content">
+    <div class="app-header">
+      <div class="app-logo" style="color:${u.color};">${u.emoji} ${u.name}</div>
+      <div class="user-badge" onclick="logout()"><div class="user-dot" style="background:${u.color};"></div><span style="font-size:13px;">Switch</span></div>
     </div>
-  `;
+    <div class="date-bar"><div class="date-text">${getDateLabel()}</div></div>
+    <div class="progress-section">
+      <div class="ring-wrap">${renderRing(pct, partner.color)}<div class="ring-pct" style="color:${partner.color};">${pct}%</div></div>
+      <div><div class="progress-label" style="color:${partner.color};">${partner.emoji} ${partner.name}</div><div class="progress-sub">${completed} of ${total} habits today</div></div>
+    </div>
+    <div class="habits-section"><div class="section-label">${partner.name}'s Habits</div>${habitsHTML}</div>
+  </div>`;
 }
 
-// ── ACTIONS ────────────────────────────────────────────────────────────────────
-function login(user) {
-  currentUser = user;
-  render();
+function renderHistoryTab() {
+  const u = USERS[currentUser];
+  const days = getPastDays(14);
+  const habits = getHabits(currentUser);
+
+  // Heatmap (last 14 days)
+  const heatmapHTML = days.reverse().map(d => {
+    const state = getState(currentUser, d);
+    const completed = habits.filter(h => state[h.id]).length;
+    const total = habits.length;
+    const pct = total ? Math.round((completed / total) * 100) : 0;
+    const dayNum = new Date(d + 'T12:00:00').getDate();
+    const opacity = pct === 0 ? 0.1 : pct < 40 ? 0.3 : pct < 70 ? 0.6 : pct < 100 ? 0.8 : 1;
+    return `<div class="heatmap-cell" style="background:${u.color};opacity:${opacity};" title="${d}: ${pct}%">
+      <div class="heatmap-day">${dayNum}</div>
+      <div>${pct}%</div>
+    </div>`;
+  }).join('');
+  days.reverse(); // restore order
+
+  // Day by day breakdown
+  const daysHTML = days.map(d => {
+    const state = getState(currentUser, d);
+    const subState = getSubState(currentUser, d);
+    const completed = habits.filter(h => state[h.id]).length;
+    const total = habits.length;
+    const pct = total ? Math.round((completed / total) * 100) : 0;
+    const isExpanded = !!expandedDays[d];
+    const pctColor = pct === 100 ? 'var(--green)' : pct >= 60 ? u.color : 'var(--muted)';
+
+    const habitsDetail = isExpanded ? `<div class="history-habits">
+      ${habits.map(h => {
+        const done = !!state[h.id];
+        let extra = '';
+        if (h.hasSubs && h.subs) {
+          extra = h.subs.map(s => subState[s.id] ? ` · ${s.label}: ${subState[s.id]}${s.unit}` : '').join('');
+        }
+        return `<div class="history-habit-row">
+          <div class="history-dot" style="background:${done ? 'var(--green)' : 'var(--surface2)'};"></div>
+          <span style="color:${done ? 'var(--text)' : 'var(--muted)'};">${h.icon} ${h.name}${extra}</span>
+        </div>`;
+      }).join('')}
+    </div>` : '';
+
+    return `<div class="history-day">
+      <div class="history-day-header" onclick="toggleDay('${d}')">
+        <div><div class="history-day-date">${formatDate(d)}</div><div style="font-size:11px;color:var(--muted);">${completed}/${total} habits</div></div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div class="history-day-pct" style="color:${pctColor};">${pct}%</div>
+          <div style="color:var(--muted);font-size:12px;">${isExpanded ? '▲' : '▼'}</div>
+        </div>
+      </div>
+      <div class="history-day-bar"><div class="history-day-fill" style="width:${pct}%;background:${pctColor};"></div></div>
+      ${habitsDetail}
+    </div>`;
+  }).join('');
+
+  return `<div class="main-content">
+    <div class="app-header">
+      <div class="app-logo" style="color:${u.color};">${u.emoji} ${u.name}</div>
+      <div class="user-badge" onclick="logout()"><div class="user-dot" style="background:${u.color};"></div><span style="font-size:13px;">Switch</span></div>
+    </div>
+    <div class="date-bar"><div class="date-text">${getDateLabel()}</div></div>
+    <div class="history-section">
+      <div class="heatmap-section">
+        <div class="heatmap-label">14-Day Streak</div>
+        <div class="heatmap-grid">${heatmapHTML}</div>
+      </div>
+      <br/>
+      <div class="section-label">Daily Breakdown</div>
+      ${daysHTML}
+    </div>
+  </div>`;
 }
 
-function logout() {
-  currentUser = null;
-  currentTab = 'today';
-  render();
+function renderApp() {
+  const tabs = [
+    { id: 'today',   icon: '✅', label: 'Today' },
+    { id: 'partner', icon: '👥', label: 'Partner' },
+    { id: 'history', icon: '📈', label: 'History' },
+  ];
+  const tabContent = currentTab === 'today' ? renderTodayTab() : currentTab === 'partner' ? renderPartnerTab() : renderHistoryTab();
+  return `${tabContent}
+    <nav class="bottom-nav">
+      ${tabs.map(t => `<button class="nav-btn ${currentTab === t.id ? 'active' : ''}" onclick="switchTab('${t.id}')">
+        <span class="nav-icon">${t.icon}</span><span class="nav-label">${t.label}</span>
+      </button>`).join('')}
+    </nav>
+    <div class="toast" id="toast"></div>`;
 }
 
-function switchTab(tab) {
-  currentTab = tab;
-  render();
-}
+// ── ACTIONS ──
+function login(user) { currentUser = user; currentTab = 'today'; showAddForm = false; render(); }
+function logout() { currentUser = null; currentTab = 'today'; showAddForm = false; render(); }
+function switchTab(tab) { currentTab = tab; showAddForm = false; render(); }
+function toggleAddForm() { showAddForm = !showAddForm; render(); }
+function toggleDay(d) { expandedDays[d] = !expandedDays[d]; render(); }
 
 async function toggleHabit(id, name) {
   const state = getState(currentUser);
   const wasCompleted = !!state[id];
   state[id] = !wasCompleted;
   saveState(currentUser, state);
-
   if (!wasCompleted) {
     showToast(`${name} marked complete! 🎉`);
     await sendNotification(currentUser, name);
   }
-
   render();
 }
 
@@ -776,16 +536,32 @@ async function logSub(subId, value, label) {
   const subState = getSubState(currentUser);
   subState[subId] = value;
   saveSubState(currentUser, subState);
-  if (value) {
-    showToast(`${label}: ${value} logged!`);
-    await sendNotification(currentUser, label);
-  }
+  if (value) { showToast(`${label}: ${value} logged!`); await sendNotification(currentUser, label); }
+  render();
+}
+
+function addHabit() {
+  const name = document.getElementById('newHabitName')?.value?.trim();
+  const icon = document.getElementById('newHabitIcon')?.value || '⭐';
+  const meta = document.getElementById('newHabitMeta')?.value?.trim() || 'Daily';
+  const forUser = document.getElementById('newHabitFor')?.value || 'both';
+  if (!name) { showToast('Please enter a habit name'); return; }
+  const habit = { id: `custom_${Date.now()}`, name, icon, meta, hasSubs: false, for: forUser };
+  const targets = forUser === 'both' ? ['srikar', 'sahithi'] : [forUser];
+  targets.forEach(u => saveCustomHabit(u, habit));
+  showAddForm = false;
+  showToast(`"${name}" added! 🎯`);
+  render();
+}
+
+function removeHabit(id) {
+  deleteCustomHabit(currentUser, id);
+  showToast('Habit removed');
   render();
 }
 
 function render() {
-  const app = document.getElementById('app');
-  app.innerHTML = currentUser ? renderApp() : renderLogin();
+  document.getElementById('app').innerHTML = currentUser ? renderApp() : renderLogin();
 }
 
 render();
