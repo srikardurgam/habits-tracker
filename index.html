@@ -481,10 +481,12 @@ async function sendNotification(user, habitName) {
   try {
     await fetch(`https://ntfy.sh/${NTFY_TOPIC}`, {
       method: 'POST',
+      mode: 'no-cors',
       headers: {
         'Title': `${u.emoji} ${u.name} crushed a habit!`,
         'Priority': 'default',
         'Tags': 'white_check_mark',
+        'Content-Type': 'text/plain',
       },
       body: `${u.name} just completed: ${habitName} 💪`,
     });
